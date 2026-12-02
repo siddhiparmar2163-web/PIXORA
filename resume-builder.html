@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Resume &amp; CV Builder — PIXORA</title>
+  <meta name="description" content="Build ATS-ready Modern, Minimal, Executive, Creative, and Student resumes with AI writing assistance, live A4 preview, and PDF export.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/studio.css">
+  <style>
+    .resume-shell {
+      display: grid;
+      grid-template-columns: 520px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 1080px) {
+      .resume-shell { grid-template-columns: 1fr; }
+    }
+    .resume-a4 {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 40px 44px;
+      box-shadow: var(--shadow-md);
+      min-height: 760px;
+      position: sticky;
+      top: 92px;
+    }
+    @media (max-width: 1080px) {
+      .resume-a4 { position: static; padding: 24px; }
+    }
+    .resume-item-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow">CAREER STUDIO · ATS-READY A4</span>
+          <h1>Premium Resume &amp; CV Builder</h1>
+          <p style="margin:0;">Select a template style, refine copy with AI Writing Assistance, preview live, and export print-ready PDFs.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="saveResumeBtn">Save Resume</button>
+          <button type="button" class="btn btn-primary btn-sm" id="downloadResumePdfBtn">Download PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <!-- Template Switcher Bar -->
+        <div class="card" style="margin-bottom:24px; padding:18px 22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+            <strong style="font-size:0.95rem;">Choose Resume Template</strong>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <label for="resumeProjectTitle" class="sr-only">Resume Title</label>
+              <input id="resumeProjectTitle" type="text" class="form-control" value="My PIXORA Resume" style="width:220px; padding:6px 12px;">
+            </div>
+          </div>
+          <div id="resumeTemplateBar" class="chip-group">
+            <span class="badge">Loading resume templates...</span>
+          </div>
+          <div id="resumeLockNotice" style="display:none; margin-top:12px;"></div>
+        </div>
+
+        <div class="resume-shell">
+          <!-- Left Form Editor -->
+          <div class="card">
+            <div class="form-group">
+              <span class="eyebrow">01 · PERSONAL DETAILS</span>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <input id="resFullName" type="text" class="form-control" placeholder="Full Name">
+                <input id="resHeadline" type="text" class="form-control" placeholder="Target Role / Headline">
+                <input id="resEmail" type="email" class="form-control" placeholder="Email">
+                <input id="resPhone" type="text" class="form-control" placeholder="Phone">
+                <input id="resLocation" type="text" class="form-control" placeholder="City, Country">
+                <input id="resWebsite" type="text" class="form-control" placeholder="LinkedIn / Portfolio">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
+                <span class="eyebrow" style="margin:0;">02 · PROFESSIONAL SUMMARY</span>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-gold btn-sm" id="aiSummaryBtn">✦ AI Polish Summary</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="aiGrammarBtn">Grammar Check</button>
+                </div>
+              </div>
+              <textarea id="resSummary" class="form-control" placeholder="Concise summary of your impact, domain expertise, and strengths..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="eyebrow" style="margin:0;">03 · EXPERIENCE</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="addExpBtn">+ Add Role</button>
+              </div>
+              <div id="expList"></div>
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="eyebrow" style="margin:0;">04 · EDUCATION</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="addEduBtn">+ Add Education</button>
+              </div>
+              <div id="eduList"></div>
+            </div>
+
+            <div class="form-group">
+              <span class="eyebrow">05 · SKILLS (COMMA-SEPARATED)</span>
+              <input id="resSkills" type="text" class="form-control" placeholder="Product Strategy, Figma, Python, Leadership">
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="eyebrow" style="margin:0;">06 · PROJECTS</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="addProjBtn">+ Add Project</button>
+              </div>
+              <div id="projList"></div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div>
+                <span class="eyebrow">07 · CERTIFICATIONS</span>
+                <textarea id="resCerts" class="form-control" style="min-height:76px;" placeholder="One per line"></textarea>
+              </div>
+              <div>
+                <span class="eyebrow">08 · LANGUAGES</span>
+                <textarea id="resLangs" class="form-control" style="min-height:76px;" placeholder="One per line"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Live A4 Preview -->
+          <div class="resume-a4" id="resumePreviewPane" aria-label="Live A4 Resume Preview"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="/js/pages/resume.js"></script>
+</body>
+</html>

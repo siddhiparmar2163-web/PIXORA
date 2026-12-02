@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Template Marketplace — PIXORA</title>
+  <meta name="description" content="Explore 49+ original Free and Premium templates across resumes, websites, portfolios, Instagram, brand kits, pitch decks, posters, certificates, and more.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Lora:wght@500;600&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow">PIXORA TEMPLATE MARKETPLACE</span>
+          <h1>Curated Templates for Every Creative Goal</h1>
+          <p style="max-width:650px; margin:0;">
+            Filter across 16 specialized categories. Preview any layout, favorite designs, and open directly in the PIXORA Design Editor, Resume Builder, or Website Builder.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/pricing.html" class="btn btn-gold btn-sm">Unlock All with Pro Pass</a>
+          <a href="/editor.html" class="btn btn-secondary btn-sm">Blank Canvas</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="marketplace-layout">
+          <!-- Sidebar Filters -->
+          <aside class="sidebar-filter-card" aria-label="Marketplace Filters">
+            <div class="form-group">
+              <label for="mktSearch" class="form-label">Search Templates</label>
+              <input id="mktSearch" type="search" class="form-control" placeholder="Resume, Ayurveda, Pitch Deck...">
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Pricing</span>
+              <div class="chip-group" id="pricingChips">
+                <button type="button" class="chip selected" data-pricing="all">All</button>
+                <button type="button" class="chip" data-pricing="free">Free</button>
+                <button type="button" class="chip" data-pricing="premium">Premium (INR)</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="collectionFilter" class="form-label">Collection</label>
+              <select id="collectionFilter" class="form-control">
+                <option value="all">All Collections</option>
+              </select>
+            </div>
+
+            <div>
+              <span class="form-label" style="margin-bottom:10px;">Categories (16)</span>
+              <div id="categoryList" style="display:flex; flex-direction:column; gap:4px; max-height:420px; overflow-y:auto;">
+                <span style="font-size:0.84rem; color:var(--text-secondary);">Loading...</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Results Grid -->
+          <div>
+            <div class="toolbar">
+              <div>
+                <strong id="mktCountLabel" style="font-size:0.95rem;">Loading templates...</strong>
+              </div>
+              <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <button type="button" class="chip" id="mktFeaturedBtn">★ Featured Only</button>
+                <label for="mktSort" class="sr-only">Sort templates</label>
+                <select id="mktSort" class="form-control" style="width:auto;">
+                  <option value="featured">Featured First</option>
+                  <option value="popular">Most Popular</option>
+                  <option value="newest">Newest</option>
+                  <option value="price_asc">Price: Low to High</option>
+                  <option value="price_desc">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="marketplaceGrid" class="grid-3">
+              <div class="card" style="text-align:center; padding:48px; grid-column:1/-1;"><span class="spinner"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="/js/pages/marketplace.js"></script>
+</body>
+</html>

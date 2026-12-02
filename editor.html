@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Design Editor — PIXORA</title>
+  <meta name="description" content="Create and customize posters, social posts, cards, logos, and documents in PIXORA's interactive light-luxury design editor.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Lora:wght@500;600&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/editor.css">
+  <script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <!-- Editor Toolbar -->
+    <div class="editor-topbar">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <label for="projectTitleInput" class="sr-only">Project Title</label>
+        <input id="projectTitleInput" type="text" class="form-control" value="Untitled PIXORA Design" style="width:240px; padding:7px 12px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="undoBtn" title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="redoBtn" title="Redo (Ctrl+Y)">↷ Redo</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="dupBtn">Duplicate</button>
+        <button type="button" class="btn btn-danger btn-sm" id="delBtn">Delete</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-ghost btn-sm" id="previewBtn">Preview</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="saveProjectBtn">Save Project</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="exportPngBtn">Export PNG</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="exportJpgBtn">Export JPG</button>
+        <button type="button" class="btn btn-primary btn-sm" id="exportPdfBtn">Export PDF</button>
+      </div>
+    </div>
+
+    <div id="editorLockBanner" class="container" style="display:none; padding-top:16px;"></div>
+
+    <!-- 3-Panel Editor Workspace -->
+    <div class="editor-workspace">
+      <!-- Left Tools Panel -->
+      <aside class="editor-panel editor-panel-left" aria-label="Design Tools">
+        <div class="tool-section-title">Typography</div>
+        <div class="tool-grid">
+          <button type="button" class="tool-btn" id="addHeadingBtn"><strong>H1</strong><span>Heading</span></button>
+          <button type="button" class="tool-btn" id="addBodyBtn"><span>Aa</span><span>Body Text</span></button>
+        </div>
+
+        <div class="tool-section-title">Shapes</div>
+        <div class="tool-grid">
+          <button type="button" class="tool-btn" id="addRectBtn"><span>▭</span><span>Rectangle</span></button>
+          <button type="button" class="tool-btn" id="addCircleBtn"><span>◯</span><span>Circle</span></button>
+          <button type="button" class="tool-btn" id="addBadgeBtn"><span>⬭</span><span>Pill Badge</span></button>
+          <button type="button" class="tool-btn" id="addLineBtn"><span>―</span><span>Divider Line</span></button>
+        </div>
+
+        <div class="tool-section-title">Editorial Icons</div>
+        <div class="icon-grid" id="iconToolGrid">
+          <button type="button" class="tool-btn icon-add" data-icon="✦">✦</button>
+          <button type="button" class="tool-btn icon-add" data-icon="★">★</button>
+          <button type="button" class="tool-btn icon-add" data-icon="◈">◈</button>
+          <button type="button" class="tool-btn icon-add" data-icon="♦">♦</button>
+          <button type="button" class="tool-btn icon-add" data-icon="✓">✓</button>
+          <button type="button" class="tool-btn icon-add" data-icon="→">→</button>
+          <button type="button" class="tool-btn icon-add" data-icon="❀">❀</button>
+          <button type="button" class="tool-btn icon-add" data-icon="♛">♛</button>
+        </div>
+
+        <div class="tool-section-title">Upload Image</div>
+        <input id="editorImgInput" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+        <button type="button" class="btn btn-secondary btn-sm" id="uploadImgBtn" style="width:100%;">+ Upload Image to Canvas</button>
+
+        <div class="tool-section-title">Page Background</div>
+        <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+          <input id="bgColorPicker" type="color" value="#FAF8F4" style="width:42px; height:34px; border:1px solid var(--border-strong); border-radius:6px; cursor:pointer;">
+          <span style="font-size:0.82rem; color:var(--text-secondary);">Custom Canvas Color</span>
+        </div>
+        <div class="bg-swatch-row">
+          <button type="button" class="bg-dot" data-bg="#FAF8F4" style="background:#FAF8F4;" title="Ivory"></button>
+          <button type="button" class="bg-dot" data-bg="#FFFFFF" style="background:#FFFFFF;" title="White"></button>
+          <button type="button" class="bg-dot" data-bg="#F2EDE4" style="background:#F2EDE4;" title="Warm Linen"></button>
+          <button type="button" class="bg-dot" data-bg="#E8DDCE" style="background:#E8DDCE;" title="Soft Beige"></button>
+          <button type="button" class="bg-dot" data-bg="#F7F9F5" style="background:#F7F9F5;" title="Sage Mist"></button>
+          <button type="button" class="bg-dot" data-bg="#F6F9FB" style="background:#F6F9FB;" title="Coastal Ivory"></button>
+          <button type="button" class="bg-dot" data-bg="#FBF7F5" style="background:#FBF7F5;" title="Blush Parchment"></button>
+        </div>
+
+        <div class="tool-section-title">Canvas Size</div>
+        <label for="canvasSizeSelect" class="sr-only">Canvas Size</label>
+        <select id="canvasSizeSelect" class="form-control">
+          <option value="800x1000">Poster / Portrait (800×1000)</option>
+          <option value="1080x1080">Instagram Post (1080×1080)</option>
+          <option value="1080x1920">Instagram Story (1080×1920)</option>
+          <option value="1280x720">Presentation / YouTube (1280×720)</option>
+          <option value="1050x600">Business Card (1050×600)</option>
+        </select>
+
+        <div class="tool-section-title">Quick Load</div>
+        <a href="/marketplace.html" class="btn btn-ghost btn-sm" style="width:100%; justify-content:flex-start;">Browse Marketplace Templates →</a>
+      </aside>
+
+      <!-- Central Canvas -->
+      <section class="editor-canvas-stage" aria-label="Design Canvas">
+        <div class="canvas-frame-wrap">
+          <canvas id="pixoraCanvas" width="800" height="1000"></canvas>
+        </div>
+        <div style="margin-top:12px; font-size:0.8rem; color:var(--text-secondary);" id="canvasStatusText">
+          Click any element to move, resize, rotate, or edit properties.
+        </div>
+      </section>
+
+      <!-- Right Properties Panel -->
+      <aside class="editor-panel editor-panel-right" aria-label="Element Properties">
+        <div class="tool-section-title">Properties Inspector</div>
+        <div id="noSelectionHint" style="font-size:0.88rem; color:var(--text-secondary); padding:12px; background:var(--bg-primary); border-radius:10px; border:1px solid var(--border-color);">
+          Select any text, shape, icon, or image on the canvas to customize its font, colors, alignment, opacity, and layers.
+        </div>
+
+        <div id="propInspector" style="display:none;">
+          <div id="textPropsGroup">
+            <div class="form-group">
+              <label for="propText" class="form-label">Text Content</label>
+              <textarea id="propText" class="form-control" style="min-height:70px;"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="propFont" class="form-label">Font Family</label>
+              <select id="propFont" class="form-control">
+                <option value="Playfair Display">Playfair Display</option>
+                <option value="Inter">Inter</option>
+                <option value="Poppins">Poppins</option>
+                <option value="Cormorant Garamond">Cormorant Garamond</option>
+                <option value="DM Serif Display">DM Serif Display</option>
+                <option value="Lora">Lora</option>
+              </select>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;" class="form-group">
+              <div>
+                <label for="propFontSize" class="form-label">Font Size</label>
+                <input id="propFontSize" type="number" class="form-control" min="8" max="180" value="28">
+              </div>
+              <div>
+                <label for="propAlign" class="form-label">Align</label>
+                <select id="propAlign" class="form-control">
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-bottom:16px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="propBoldBtn" style="flex:1;"><strong>B</strong> Bold</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="propItalicBtn" style="flex:1;"><em>I</em> Italic</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;" class="form-group">
+            <div>
+              <label for="propFill" class="form-label">Fill / Text Color</label>
+              <input id="propFill" type="color" class="form-control" style="height:40px; padding:4px;">
+            </div>
+            <div>
+              <label for="propStroke" class="form-label">Border Color</label>
+              <input id="propStroke" type="color" class="form-control" style="height:40px; padding:4px;">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="propOpacity" class="form-label">Opacity (<span id="propOpacityVal">100</span>%)</label>
+            <input id="propOpacity" type="range" min="10" max="100" value="100" style="width:100%;">
+          </div>
+
+          <div class="tool-section-title">Layer Order</div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="layerForwardBtn" style="flex:1;">Bring Forward</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="layerBackBtn" style="flex:1;">Send Back</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="/js/pages/editor.js"></script>
+</body>
+</html>

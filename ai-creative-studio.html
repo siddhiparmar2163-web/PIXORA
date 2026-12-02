@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Creative Studio — 8 Specialized Generators | PIXORA</title>
+  <meta name="description" content="Generate logo concepts, posters, social posts, brand identities, presentations, product ads, portfolio copy, and design prompts with PIXORA AI.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow">PIXORA GENERATIVE ATELIER</span>
+          <h1>AI Creative Studio</h1>
+          <p style="margin:0;">Select any specialized AI generator below, enter your prompt, and send outputs straight to the Design Editor.</p>
+        </div>
+        <div id="aiStatusMount"></div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="chip-group" id="aiToolTabs" style="margin-bottom:24px;">
+          <button type="button" class="chip selected" data-tool="logo_concept">Logo Concept</button>
+          <button type="button" class="chip" data-tool="poster_creator">Poster Creator</button>
+          <button type="button" class="chip" data-tool="social_post">Social Media Post</button>
+          <button type="button" class="chip" data-tool="brand_identity">Brand Identity</button>
+          <button type="button" class="chip" data-tool="presentation">Presentation Assistant</button>
+          <button type="button" class="chip" data-tool="product_ad">Product Ad</button>
+          <button type="button" class="chip" data-tool="portfolio_content">Portfolio Content</button>
+          <button type="button" class="chip" data-tool="prompt_assistant">Design Prompt Assistant</button>
+        </div>
+
+        <div class="studio-shell">
+          <form id="creativeToolForm" class="card studio-sidebar">
+            <h3 id="toolFormTitle">AI Logo Concept Generator</h3>
+            <div class="form-group">
+              <label for="toolTopic" class="form-label">Brand / Project / Subject</label>
+              <input id="toolTopic" type="text" class="form-control" placeholder="e.g. Veda Botanicals" maxlength="140">
+            </div>
+            <div class="form-group">
+              <label for="toolTone" class="form-label">Aesthetic Tone</label>
+              <select id="toolTone" class="form-control">
+                <option value="Refined Editorial">Refined Editorial</option>
+                <option value="Botanical Calm">Botanical Calm</option>
+                <option value="Minimalist Architectural">Minimalist Architectural</option>
+                <option value="Warm Artisanal Luxury">Warm Artisanal Luxury</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="toolPrompt" class="form-label">Creative Prompt</label>
+              <textarea id="toolPrompt" class="form-control" required minlength="5" placeholder="Describe what you want to create (colors, audience, mood, key message)..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="runToolBtn" style="width:100%;">Generate with PIXORA AI</button>
+          </form>
+
+          <div id="creativeToolResult" class="result-stack">
+            <div class="empty-state">
+              <span class="eyebrow">READY TO GENERATE</span>
+              <h3>Choose a Creative Tool &amp; Enter Your Prompt</h3>
+              <p style="max-width:460px; margin:0 auto;">Your AI-generated visual preview, color palette, structured copy, and editable canvas layout will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="/js/pages/ai-creative-studio.js"></script>
+</body>
+</html>

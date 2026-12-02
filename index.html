@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIXORA — Create Anything. Design Everything. | AI Creative Platform &amp; Template Marketplace</title>
+  <meta name="description" content="PIXORA is a premium AI-powered creative platform, online design editor, resume builder, AI website builder, and digital template marketplace.">
+  <meta property="og:title" content="PIXORA — Create Anything. Design Everything.">
+  <meta property="og:description" content="Discover curated templates, customize in a Canva-style editor, build resumes &amp; AI websites, and export print-ready PDF &amp; PNG files.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Lora:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">PIXORA · CREATE BEYOND IMAGINATION · CREATE ANYTHING. DESIGN EVERYTHING.</span>
+          <h1>Where Refined Taste Meets Effortless Creation.</h1>
+          <p class="hero-subtitle">
+            Explore an international marketplace of original templates, customize on a live design canvas, craft ATS-ready resumes, and launch AI-generated websites in minutes.
+          </p>
+          <div class="hero-ctas">
+            <a href="/marketplace.html" class="btn btn-primary btn-lg">Explore Marketplace</a>
+            <a href="/editor.html" class="btn btn-secondary btn-lg">Open Design Editor</a>
+            <a href="/website-builder.html" class="btn btn-gold btn-lg">AI Website Builder</a>
+          </div>
+          <div style="margin-top:24px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            <span id="aiStatusMount"></span>
+            <span style="font-size:0.84rem; color:var(--text-secondary);">16 template categories · PDF &amp; PNG exports · Razorpay INR ready</span>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Luxury Atelier Stage -->
+        <div class="hero-3d-stage" aria-label="PIXORA 3D Creative Platform Showcase">
+          <div id="pixora3dMount" style="width:100%; height:420px; display:flex; align-items:center; justify-content:center; padding:24px;">
+            <div class="composition-grid" style="width:100%;">
+              <div class="comp-tile tall">
+                <div>
+                  <span class="badge badge-gold" style="margin-bottom:12px;">Template Atelier</span>
+                  <h3 style="font-size:1.35rem; margin-bottom:8px;">49+ Curated Templates</h3>
+                  <p style="font-size:0.86rem; margin:0;">Resumes, websites, portfolios, brand kits, Instagram posts, pitch decks, and certificates.</p>
+                </div>
+                <div style="margin-top:20px;">
+                  <div style="display:flex; gap:6px; margin-bottom:10px;">
+                    <span style="flex:1; height:28px; border-radius:6px; background:#FAF8F4; border:1px solid #EAE3D9;"></span>
+                    <span style="flex:1; height:28px; border-radius:6px; background:#F2EDE4; border:1px solid #EAE3D9;"></span>
+                    <span style="flex:1; height:28px; border-radius:6px; background:#C5A46D;"></span>
+                    <span style="flex:1; height:28px; border-radius:6px; background:#E8DDCE;"></span>
+                    <span style="flex:1; height:28px; border-radius:6px; background:#302C27;"></span>
+                  </div>
+                  <div style="font-size:0.75rem; color:var(--text-secondary); font-family:monospace;">Ivory · Champagne Gold · Espresso</div>
+                </div>
+              </div>
+              <div class="comp-tile" style="background:#FFFFFF;">
+                <span class="eyebrow" style="margin-bottom:6px;">Design Editor</span>
+                <strong style="display:block; font-size:0.95rem;">Live Visual Canvas</strong>
+                <span style="font-size:0.78rem; color:var(--text-secondary);">Layers, Fonts, Undo &amp; PDF</span>
+              </div>
+              <div class="comp-tile" style="background:#FFFFFF;">
+                <span class="eyebrow" style="margin-bottom:6px;">Resume &amp; AI Web</span>
+                <p style="font-size:0.82rem; margin:0;">ATS resumes &amp; responsive AI websites.</p>
+              </div>
+            </div>
+          </div>
+          <div class="hero-3d-overlay-pill">
+            <span style="font-size:0.8rem; font-weight:600; color:var(--text-primary);">Interactive 3D Atelier · Move cursor to orbit</span>
+            <span class="badge badge-gold">Ivory &amp; Champagne Edition</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Explorer -->
+    <section class="section-sm bg-secondary">
+      <div class="container">
+        <div class="toolbar" style="margin-bottom:18px;">
+          <div>
+            <span class="eyebrow">MARKETPLACE CATEGORIES</span>
+            <h2 style="margin-bottom:4px;">16 Professional Design Categories</h2>
+          </div>
+          <a href="/marketplace.html" class="btn btn-secondary btn-sm">Browse All Templates →</a>
+        </div>
+        <div id="homeCategoryRail" class="category-rail">
+          <span class="badge">Loading categories...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured & Popular Templates -->
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div>
+            <span class="eyebrow">CURATED MARKETPLACE</span>
+            <h2 style="margin-bottom:6px;">Featured &amp; Popular Templates</h2>
+            <p style="margin:0;">Preview any template in high resolution or open it directly inside the PIXORA editor.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;" id="homeTplSortTabs">
+            <button type="button" class="chip selected" data-sort="featured">Featured</button>
+            <button type="button" class="chip" data-sort="popular">Most Popular</button>
+            <button type="button" class="chip" data-sort="newest">Newest</button>
+          </div>
+        </div>
+
+        <div id="homeTemplatesGrid" class="grid-3">
+          <div class="card" style="text-align:center; padding:40px; grid-column:1/-1;"><span class="spinner"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Creative Platform Suite -->
+    <section class="section bg-secondary">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">THE COMPLETE PLATFORM</span>
+          <h2>Six Creative Engines Under One Roof</h2>
+          <p>Move seamlessly from discovering templates to customizing graphics, drafting resumes, generating websites, and managing brand assets.</p>
+        </div>
+
+        <div class="grid-3">
+          <a href="/marketplace.html" class="card card-hover">
+            <span class="badge badge-gold" style="margin-bottom:14px;">01 · Marketplace</span>
+            <h3>Template Marketplace</h3>
+            <p>Browse 49+ original Free &amp; Premium templates in INR across resumes, websites, Instagram, decks, certificates, and brochures.</p>
+            <span style="font-size:0.86rem; font-weight:600; color:var(--text-primary);">Browse Marketplace →</span>
+          </a>
+
+          <a href="/editor.html" class="card card-hover">
+            <span class="badge badge-gold" style="margin-bottom:14px;">02 · Canvas</span>
+            <h3>Online Design Editor</h3>
+            <p>Edit typography, swap palettes, upload images, add shapes &amp; icons, undo/redo changes, save projects, and export PNG or PDF.</p>
+            <span style="font-size:0.86rem; font-weight:600; color:var(--text-primary);">Launch Design Editor →</span>
+          </a>
+
+          <a href="/resume-builder.html" class="card card-hover">
+            <span class="badge badge-gold" style="margin-bottom:14px;">03 · Career</span>
+            <h3>Premium Resume Builder</h3>
+            <p>Craft modern, executive, minimal, creative, or student CVs with AI writing assistance, live A4 preview, and crisp PDF download.</p>
+            <span style="font-size:0.86rem; font-weight:600; color:var(--text-primary);">Build Your Resume →</span>
+          </a>
+
+          <a href="/website-builder.html" class="card card-hover">
+            <span class="badge badge-gold" style="margin-bottom:14px;">04 · Web Studio</span>
+            <h3>AI Website Builder</h3>
+            <p>Describe your business or portfolio in plain English to generate responsive HTML, CSS &amp; JS, preview live, edit, and publish.</p>
+            <span style="font-size:0.86rem; font-weight:600; color:var(--text-primary);">Generate Website →</span>
+          </a>
+
+          <a href="/studio.html" class="card card-hover">
+            <span class="badge badge-gold" style="margin-bottom:14px;">05 · AI Studio</span>
+            <h3>AI Creative Studio</h3>
+            <p>Generate logo concepts, posters, social media posts, product ads, brand identities, Identity DNA, and Reality Glow-Up critiques.</p>
+            <span style="font-size:0.86rem; font-weight:600; color:var(--text-primary);">Open AI Studio →</span>
+          </a>
+
+          <a href="/dashboard.html" class="card card-hover">
+            <span class="badge badge-gold" style="margin-bottom:14px;">06 · Workspace</span>
+            <h3>Creator Dashboard &amp; Universe</h3>
+            <p>Access saved projects, purchased templates, favorites, download history, and private creative collections in one place.</p>
+            <span style="font-size:0.86rem; font-weight:600; color:var(--text-primary);">Open Dashboard →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">CURATED COLLECTIONS</span>
+          <h2>Signature Aesthetic Collections</h2>
+          <p>Handpicked visual suites grouped for brands, executives, social creators, and modern commerce.</p>
+        </div>
+        <div id="homeCollectionsGrid" class="grid-4">
+          <div class="card" style="text-align:center; padding:32px; grid-column:1/-1;"><span class="spinner"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Showcase -->
+    <section class="section bg-secondary">
+      <div class="container">
+        <div class="toolbar">
+          <div>
+            <span class="eyebrow">COMMUNITY SHOWCASE</span>
+            <h2 style="margin-bottom:6px;">Popular &amp; Featured Creations</h2>
+            <p style="margin:0;">Public works shared by PIXORA creators with explicit publishing consent.</p>
+          </div>
+          <a href="/gallery.html" class="btn btn-secondary">View Full Gallery</a>
+        </div>
+
+        <div id="homeGalleryGrid" class="grid-2">
+          <div class="card" style="text-align:center; padding:40px;"><span class="spinner"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section">
+      <div class="container" style="text-align:center; max-width:740px;">
+        <span class="eyebrow">START CREATING TODAY</span>
+        <h2>Create Anything. Design Everything.</h2>
+        <p style="margin-bottom:28px;">
+          Create a free PIXORA account to customize templates, generate AI websites &amp; brand kits, build executive resumes, and unlock premium designs with INR checkout.
+        </p>
+        <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+          <a href="/auth.html?mode=register" class="btn btn-primary btn-lg">Create Free Account</a>
+          <a href="/pricing.html" class="btn btn-gold btn-lg">Explore Pro Pass</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script type="module" src="/js/pages/home.js"></script>
+</body>
+</html>

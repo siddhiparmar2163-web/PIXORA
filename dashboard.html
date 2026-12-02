@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Dashboard — PIXORA</title>
+  <meta name="description" content="Manage your PIXORA projects, purchased templates, favorites, downloads, AI usage, and account settings.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow">PERSONAL WORKSPACE</span>
+          <h1 id="dashHeading">Welcome to Your Studio</h1>
+          <p id="dashSub" style="margin:0;">Manage your designs, resumes, websites, purchases, favorites, and download history.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/editor.html" class="btn btn-primary btn-sm">+ New Design</a>
+          <a href="/resume-builder.html" class="btn btn-secondary btn-sm">+ New Resume</a>
+          <a href="/website-builder.html" class="btn btn-gold btn-sm">+ AI Website</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <!-- Stat Cards -->
+        <div class="grid-4" id="dashStats" style="margin-bottom:28px;">
+          <div class="card"><span class="eyebrow">Projects</span><h2 id="statProjects">0</h2></div>
+          <div class="card"><span class="eyebrow">Purchases</span><h2 id="statPurchases">0</h2></div>
+          <div class="card"><span class="eyebrow">Favorites</span><h2 id="statFavorites">0</h2></div>
+          <div class="card"><span class="eyebrow">Downloads</span><h2 id="statDownloads">0</h2></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-bar" id="dashTabs" role="tablist">
+          <button type="button" class="chip selected" data-tab="projects">My Projects</button>
+          <button type="button" class="chip" data-tab="purchases">My Purchases</button>
+          <button type="button" class="chip" data-tab="favorites">Favorite Templates</button>
+          <button type="button" class="chip" data-tab="downloads">Download History</button>
+          <button type="button" class="chip" data-tab="ai">AI Studio Activity</button>
+          <a href="/universe.html" class="chip">My Universe Vault →</a>
+          <a href="/profile.html" class="chip">Account Settings →</a>
+        </div>
+
+        <div id="dashTabContent">
+          <div class="card" style="text-align:center; padding:48px;"><span class="spinner"></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="/js/pages/dashboard.js"></script>
+</body>
+</html>

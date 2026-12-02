@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Admin Dashboard — PIXORA</title>
+  <meta name="description" content="PIXORA Owner Admin Console: revenue analytics, users, templates, INR pricing, orders, refunds, AI usage, and moderation.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow">PIXORA OWNER CONSOLE</span>
+          <h1>Platform Admin &amp; Revenue Dashboard</h1>
+          <p style="margin:0;">Live database metrics, INR revenue reports, template management, customer accounts, and moderation controls.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export Revenue CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" id="exportPdfBtn">Export Revenue PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div id="adminAccessAlert" style="display:none; margin-bottom:20px;"></div>
+
+        <!-- Real-Time KPI Cards -->
+        <div class="grid-4" id="adminKpiGrid" style="margin-bottom:26px;">
+          <div class="card"><span class="eyebrow">Gross Revenue</span><h2 id="kpiGross">₹0</h2></div>
+          <div class="card"><span class="eyebrow">Net Revenue (After Fees)</span><h2 id="kpiNet">₹0</h2></div>
+          <div class="card"><span class="eyebrow">Registered Users</span><h2 id="kpiUsers">0</h2></div>
+          <div class="card"><span class="eyebrow">Templates &amp; Orders</span><h2 id="kpiTplsOrders">0 / 0</h2></div>
+        </div>
+
+        <div class="tabs-bar" id="adminTabs">
+          <button type="button" class="chip selected" data-tab="overview">Overview</button>
+          <button type="button" class="chip" data-tab="templates">Templates &amp; Pricing</button>
+          <button type="button" class="chip" data-tab="upload">Upload Template</button>
+          <button type="button" class="chip" data-tab="categories">Categories</button>
+          <button type="button" class="chip" data-tab="users">Users</button>
+          <button type="button" class="chip" data-tab="orders">Orders &amp; Refunds</button>
+          <button type="button" class="chip" data-tab="ai">AI Usage</button>
+          <button type="button" class="chip" data-tab="community">Moderation</button>
+          <button type="button" class="chip" data-tab="settings">Pricing &amp; Watermark</button>
+        </div>
+
+        <div id="adminTabMount">
+          <div class="card" style="text-align:center; padding:44px;"><span class="spinner"></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="/js/pages/admin.js"></script>
+</body>
+</html>

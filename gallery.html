@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Gallery — PIXORA</title>
+  <meta name="description" content="Explore public creative identities, SVG brand kits, and editorial moodboards shared by the PIXORA community.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow">PUBLIC SHOWCASE</span>
+          <h1>Community Gallery</h1>
+          <p style="max-width:620px; margin:0;">Creations published by PIXORA members with explicit permission. Like, save inspiration, explore creator profiles, or share direct links.</p>
+        </div>
+        <a href="/universe.html" class="btn btn-secondary">Publish from My Universe</a>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="toolbar">
+          <div class="toolbar-filters" id="galleryCategoryFilters">
+            <button type="button" class="chip selected" data-cat="All">All</button>
+            <button type="button" class="chip" data-cat="Identity DNA">Identity DNA</button>
+            <button type="button" class="chip" data-cat="Brand Studio">Brand Studio</button>
+            <button type="button" class="chip" data-cat="Dream to Design">Dream to Design</button>
+            <button type="button" class="chip" data-cat="Reality Glow-Up">Reality Glow-Up</button>
+            <button type="button" class="chip" id="featuredToggle">★ Featured</button>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <label for="gallerySort" class="sr-only">Sort creations</label>
+            <select id="gallerySort" class="form-control" style="width:auto;">
+              <option value="recent">Featured &amp; Recent</option>
+              <option value="popular">Most Liked</option>
+            </select>
+            <label for="gallerySearch" class="sr-only">Search gallery</label>
+            <input id="gallerySearch" type="search" class="form-control" style="width:230px;" placeholder="Search creations...">
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="grid-2">
+          <div class="card" style="text-align:center; padding:40px;"><span class="spinner"></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="/js/pages/gallery.js"></script>
+</body>
+</html>

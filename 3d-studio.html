@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Design &amp; Mockup Studio — PIXORA</title>
+  <meta name="description" content="Preview wedding cards, business cards, framed posters, packaging boxes, and hardcover books in interactive 3D with custom lighting and PNG export.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow">THREE.JS DIMENSIONAL SHOWCASE</span>
+          <h1>3D Design &amp; Mockup Studio</h1>
+          <p style="margin:0;">Inspect wedding invitations, business cards, framed posters, packaging, and books in interactive 3D, customize finishes, and export PNG shots.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="export3dPngBtn">Export 3D Snapshot (PNG)</button>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container studio-shell">
+        <div class="card studio-sidebar">
+          <div class="form-group">
+            <label for="mockupType" class="form-label">3D Product Mockup</label>
+            <select id="mockupType" class="form-control">
+              <option value="wedding_card">Wedding Invitation Card</option>
+              <option value="business_card">Luxury Business Card</option>
+              <option value="poster_frame">Gallery Framed Poster</option>
+              <option value="packaging_box">Product Packaging Box</option>
+              <option value="book_cover">Hardcover Editorial Book</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mockupTitle" class="form-label">Front Title Text</label>
+            <input id="mockupTitle" type="text" class="form-control" value="PIXORA ATELIER" maxlength="32">
+          </div>
+          <div class="form-group">
+            <label for="mockupSub" class="form-label">Subtitle / Tagline</label>
+            <input id="mockupSub" type="text" class="form-control" value="Your Imagination. Our Creation." maxlength="48">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;" class="form-group">
+            <div>
+              <label for="mockupSurfaceColor" class="form-label">Object Color</label>
+              <input id="mockupSurfaceColor" type="color" class="form-control" value="#FAF8F4" style="height:40px; padding:4px;">
+            </div>
+            <div>
+              <label for="mockupAccentColor" class="form-label">Foil Accent</label>
+              <input id="mockupAccentColor" type="color" class="form-control" value="#C5A46D" style="height:40px; padding:4px;">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="mockupBgColor" class="form-label">Studio Background</label>
+            <select id="mockupBgColor" class="form-control">
+              <option value="#FAF8F4">Ivory Studio (#FAF8F4)</option>
+              <option value="#F2EDE4">Warm Linen (#F2EDE4)</option>
+              <option value="#FFFFFF">Pure White (#FFFFFF)</option>
+              <option value="#E8DDCE">Champagne Beige (#E8DDCE)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mockupZoom" class="form-label">Camera Zoom</label>
+            <input id="mockupZoom" type="range" min="3.5" max="9" step="0.2" value="5.8" style="width:100%;">
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; cursor:pointer;">
+            <input id="mockupAutoSpin" type="checkbox" checked> Gentle Auto-Orbit
+          </label>
+        </div>
+
+        <div class="card" style="padding:18px;">
+          <div id="studio3dViewport" style="width:100%; height:540px; border-radius:16px; border:1px solid var(--border-color); overflow:hidden; position:relative; background:#FAF8F4; cursor:grab;">
+            <div style="padding:40px; text-align:center;">Loading 3D Studio...</div>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary); margin:12px 0 0;">
+            Drag across the 3D stage to rotate any angle. All 2D editing remains available inside <a href="/editor.html" style="text-decoration:underline; color:var(--text-primary);">Online Design Editor</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="/js/pages/studio-3d.js"></script>
+</body>
+</html>

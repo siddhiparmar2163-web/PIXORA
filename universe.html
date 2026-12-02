@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Universe — Private Creative Workspace | PIXORA</title>
+  <meta name="description" content="Organize, favorite, rename, download, and selectively share your private PIXORA creations.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow">PRIVATE CREATIVE WORKSPACE</span>
+          <h1>My Universe</h1>
+          <p style="margin:0;">Your saved Identity DNA profiles, Brand Kits, Moodboards, and Glow-Ups. Private to you unless published with explicit consent.</p>
+        </div>
+        <a href="/studio.html" class="btn btn-primary">+ New Creation</a>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="toolbar">
+          <div class="toolbar-filters" id="universeTypeFilters">
+            <button type="button" class="chip selected" data-type="all">All Creations</button>
+            <button type="button" class="chip" data-type="identity">Identity DNA</button>
+            <button type="button" class="chip" data-type="brand">Brand Kits</button>
+            <button type="button" class="chip" data-type="dream">Moodboards</button>
+            <button type="button" class="chip" data-type="glow_up">Glow-Ups</button>
+            <button type="button" class="chip" id="favFilterBtn">★ Favorites</button>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <label for="folderFilter" class="sr-only">Filter by folder</label>
+            <select id="folderFilter" class="form-control" style="width:auto; min-width:150px;">
+              <option value="All Folders">All Folders</option>
+            </select>
+            <label for="universeSearch" class="sr-only">Search creations</label>
+            <input id="universeSearch" type="search" class="form-control" style="width:230px;" placeholder="Search projects...">
+          </div>
+        </div>
+
+        <div id="universeGrid" class="grid-3">
+          <div class="card" style="text-align:center; padding:40px;"><span class="spinner"></span></div>
+        </div>
+
+        <!-- Download History -->
+        <div class="card" style="margin-top:42px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h3 style="margin:0;">Recent Download History</h3>
+            <button type="button" class="btn btn-ghost btn-sm" id="refreshHistoryBtn">Refresh</button>
+          </div>
+          <div id="downloadHistoryList" style="font-size:0.9rem; color:var(--text-secondary);">Loading history...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="/js/pages/universe.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing &amp; Premium Checkout — PIXORA</title>
+  <meta name="description" content="Unlock individual Premium templates in INR or upgrade to PIXORA Pro Pass via secure Razorpay checkout.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/studio.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">TRANSPARENT INR PRICING · RAZORPAY SECURED</span>
+        <h1>Free &amp; Premium Creative Access</h1>
+        <p style="max-width:650px; margin:0;">Start free with curated templates, or unlock individual premium designs and the all-access PIXORA Pro Pass with verified Razorpay INR checkout.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div id="rzpStatusBanner" style="margin-bottom:24px;"></div>
+
+        <div id="selectedTemplateCheckout" style="display:none; margin-bottom:28px;"></div>
+
+        <div class="grid-2" style="align-items:stretch;">
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="badge" style="margin-bottom:12px;">FREE PLAN</span>
+              <h2>₹0 <span style="font-size:1rem; font-weight:400; color:var(--text-secondary);">/ forever</span></h2>
+              <p>Everything you need to explore PIXORA and launch personal creations.</p>
+              <ul style="padding-left:18px; color:var(--text-primary); display:flex; flex-direction:column; gap:8px;">
+                <li>Access all Free Marketplace templates across 16 categories</li>
+                <li>Full Design Editor with PNG &amp; PDF exports</li>
+                <li>Free ATS Resume templates &amp; PDF download</li>
+                <li>AI Studio &amp; Website Builder (daily free quota)</li>
+              </ul>
+            </div>
+            <a href="/marketplace.html?pricing=free" class="btn btn-secondary" style="margin-top:20px;">Browse Free Templates</a>
+          </div>
+
+          <div class="card" style="border:2px solid var(--accent-gold); display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="badge badge-gold" style="margin-bottom:12px;">PIXORA PRO PASS</span>
+              <h2 id="proPassPrice">₹999 <span style="font-size:1rem; font-weight:400; color:var(--text-secondary);">/ one-time unlock</span></h2>
+              <p>Unlock every Premium template, Executive Resume suite, and priority creative exports.</p>
+              <ul style="padding-left:18px; color:var(--text-primary); display:flex; flex-direction:column; gap:8px;">
+                <li>Instant access to ALL Premium templates &amp; future releases</li>
+                <li>Executive &amp; Creative Premium Resume templates + PDF export</li>
+                <li>Premium Business Website &amp; Portfolio templates</li>
+                <li>Server-verified Razorpay INR order &amp; purchase history receipt</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-gold" id="buyProPassBtn" style="margin-top:20px;">Unlock PIXORA Pro Pass</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="/js/pages/pricing.js"></script>
+</body>
+</html>

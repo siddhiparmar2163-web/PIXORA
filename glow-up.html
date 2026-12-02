@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reality Glow-Up — PIXORA</title>
+  <meta name="description" content="Upload a design, poster, or interface screenshot for AI visual critique, palette upgrades, and before-and-after layout direction.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+          <div>
+            <span class="eyebrow">FEATURE 04 · VISUAL CRITIQUE &amp; ELEVATION</span>
+            <h1>Reality Glow-Up</h1>
+            <p style="max-width:660px; margin:0;">Upload an image of your poster, portfolio, UI screen, or social graphic. PIXORA evaluates visual hierarchy, identifies weaknesses, and proposes an elevated before-and-after concept.</p>
+          </div>
+          <div id="aiStatusMount"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container studio-shell">
+        <aside class="card studio-sidebar">
+          <div class="form-group">
+            <label class="form-label">1. Upload Design Image (PNG, JPG, WEBP · Max 5MB)</label>
+            <div class="dropzone" id="glowDropzone" tabindex="0" role="button" aria-label="Upload design image">
+              <p style="margin:0 0 6px; font-weight:600; color:var(--text-primary);">Drop image here or click to browse</p>
+              <span style="font-size:0.82rem; color:var(--text-secondary);">Private to your account · Delete anytime</span>
+              <input id="glowFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+            </div>
+          </div>
+
+          <div id="selectedUploadBox" style="display:none; margin-bottom:18px;" class="card-subtle">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+              <strong id="selectedUploadName" style="font-size:0.86rem;"></strong>
+              <button type="button" class="btn btn-danger btn-sm" id="deleteUploadBtn">Delete File</button>
+            </div>
+            <img id="selectedUploadThumb" alt="Uploaded design preview" style="max-height:160px; width:100%; object-fit:contain; border-radius:8px; border:1px solid var(--border-color); background:#fff;">
+          </div>
+
+          <form id="glowForm" novalidate>
+            <div class="form-group">
+              <label for="glowTitle" class="form-label">2. Project Title</label>
+              <input id="glowTitle" type="text" class="form-control" required placeholder="e.g., Portfolio Hero Refresh">
+            </div>
+
+            <div class="form-group">
+              <label for="glowGoal" class="form-label">3. Desired Improvement Goal</label>
+              <textarea id="glowGoal" class="form-control" style="min-height:84px;" required placeholder="e.g., Improve visual hierarchy, luxury polish, and mobile readability."></textarea>
+            </div>
+
+            <label style="display:flex; align-items:center; gap:9px; font-size:0.88rem; margin-bottom:18px; cursor:pointer;">
+              <input id="saveGlowCheck" type="checkbox" checked> Save critique to My Universe
+            </label>
+
+            <button type="submit" class="btn btn-primary" id="analyzeGlowBtn" style="width:100%;">Analyze &amp; Glow Up</button>
+          </form>
+
+          <div style="margin-top:22px; border-top:1px solid var(--border-color); padding-top:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:0.85rem;">Your Recent Uploads</strong>
+              <button type="button" class="btn btn-ghost btn-sm" id="refreshUploadsBtn">Refresh</button>
+            </div>
+            <div id="myUploadsList" style="display:flex; flex-direction:column; gap:8px; font-size:0.84rem;">
+              <span style="color:var(--text-secondary);">Sign in to view your protected uploads.</span>
+            </div>
+          </div>
+        </aside>
+
+        <section id="glowResultArea" class="result-stack" aria-live="polite">
+          <div class="empty-state">
+            <span class="eyebrow">BEFORE &amp; AFTER ATELIER</span>
+            <h3>Upload a Design to Receive Your Glow-Up</h3>
+            <p style="max-width:460px; margin:0 auto;">
+              Your uploaded images remain protected and private. You can delete them at any moment.
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="/js/pages/glow-up.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Aesthetics — PIXORA</title>
+  <meta name="description" content="Explore curated luxury-light aesthetic directions, typography pairings, and color palettes on PIXORA.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">CURATED EXPLORER</span>
+        <h1>Discover Your Visual Language</h1>
+        <p style="max-width:640px; margin:0;">
+          Browse timeless editorial palettes, typography pairings, and aesthetic directions. Click any color to copy its HEX code or launch a studio tool prefilled with that direction.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="toolbar">
+          <div class="toolbar-filters" id="discoverCategoryFilters" role="tablist" aria-label="Aesthetic categories">
+            <button type="button" class="chip selected" data-cat="All">All Directions</button>
+            <button type="button" class="chip" data-cat="Editorial">Editorial</button>
+            <button type="button" class="chip" data-cat="Botanical">Botanical</button>
+            <button type="button" class="chip" data-cat="Architectural">Architectural</button>
+            <button type="button" class="chip" data-cat="Warm Craft">Warm Craft</button>
+          </div>
+          <div style="min-width:260px;">
+            <label for="discoverSearch" class="sr-only">Search aesthetics</label>
+            <input id="discoverSearch" type="search" class="form-control" placeholder="Search aesthetics, fonts, moods...">
+          </div>
+        </div>
+
+        <div id="discoverGrid" class="grid-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="/js/pages/discover.js"></script>
+</body>
+</html>
